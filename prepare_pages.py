@@ -45,4 +45,26 @@ if record.exists():
             body=body.replace('<h3>Verify the download</h3>', f'<h3>Read the entire site offline</h3><p>Download the <a href="{link}">complete Quarto companion from Zenodo</a> (16.12 MB), extract it and open <code>docs/index.html</code>. The archive preserves the original first-edition site. Use the <a href="cite.html">live citation</a> for its registered DOI.</p><p><a href="assets/files/MLDS-GitHub-Pages-QR.png" download>Download the reader website QR code</a></p><h3>Verify the download</h3>')
         body=body.replace('<a href="#content">Back to top</a>', f'<a href="https://github.com/FelixLarry7/machine-learning-for-data-science">GitHub</a><a href="{link}">Zenodo</a><a href="#content">Back to top</a>')
         path.write_text(body)
+
+# Preserve the DOI deposit byte for byte. Apply the official web identity on each deployment.
+import shutil
+branding = ('metricscholar-logo.svg', 'metricscholar-icon.svg', 'metricscholar.css')
+for name in branding:
+    shutil.copyfile(name, web/'assets/art'/name)
+(web/'assets/art/mark.svg').unlink(missing_ok=True)
+def publisher_identity(file):
+    text = file.read_text(encoding='utf-8')
+    if file.name!="shell.html":
+        old = '<img src="assets/art/mark.svg" alt="">MetricScholar Press'
+        if text.count(old)!=1: raise ValueError(f'Check header in {file}')
+        text = text.replace(old, '<img src="assets/art/metricscholar-logo.svg" alt="MetricScholar" width="1320" height="638" decoding="sync" fetchpriority="high">')
+    if file.suffix=='.html':
+        if text.count('href="assets/art/mark.svg"')!=1:raise ValueError(f'Check icon reference in {file}')
+        text = text.replace('href="assets/art/mark.svg"', 'href="assets/art/metricscholar-icon.svg" sizes="any"')
+        text = text.replace('</head>', '<link rel="stylesheet" href="assets/art/metricscholar.css">\n</head>')
+    if 'assets/art/mark.svg' in text:raise ValueError(f'Unexpected old artwork in {file}')
+    file.write_text(text, encoding='utf-8')
+for page in [*web.glob('*.html'),*(root/'website').glob('*.qmd'),root/'website/shell.html']:
+    publisher_identity(page)
+
 subprocess.run([sys.executable,"scripts/check.py","docs"],cwd=root,check=True)

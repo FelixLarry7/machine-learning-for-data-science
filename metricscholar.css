@@ -1,0 +1,17 @@
+/* The header uses the complete approved MetricScholar artwork in the site's forest colour. */
+.mast .wrap{min-height:6.6rem;padding-block:.625rem;gap:1.25rem}
+.mast .brand{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;line-height:1;max-width:100%}
+.mast .brand img{display:block;width:10.625rem;max-width:100%;height:auto;aspect-ratio:1320 / 638}
+.mast .bar a{padding-block:.875rem}
+@media (max-width:53rem){
+ .mast .wrap{flex-direction:column;justify-content:center;gap:.35rem;padding:1rem 0 .45rem}
+ .mast .brand img{width:9.5rem}
+ .mast .bar{width:100%;justify-content:center;gap:0 1.45rem}
+ .mast .bar a{padding:.72rem .1rem}
+}
+@media (max-width:38rem){
+ .mast .wrap{gap:.65rem;padding-bottom:.4rem}
+ .mast .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.15rem;row-gap:0;border-top:1px solid var(--line);padding-top:.32rem}
+ .mast .bar a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.18;white-space:normal;padding:.45rem .05rem;min-height:2.625rem}
+}
+@media(forced-colors:active){.mast .brand{background:white;forced-color-adjust:none}.mast .brand:focus-visible{outline:3px solid Highlight}}
