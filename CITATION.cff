@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite the companion version used and the original sources for any historical data."
+type: software
+title: "Machine Learning for Data Science: Theory, Algorithms, and Practical Applications with Python — First-edition companion"
+version: "1.0.0"
+authors:
+  - family-names: "Essilfie"
+    given-names: "Felix Larry"
+abstract: "A reproducible laboratory of 29 Python listings and notebooks, six applied cases and a Quarto reader with accessible figures and a gradient descent experiment."
+keywords:
+  - machine learning
+  - reproducibility
+  - Python
+  - data science
+  - predictive modelling
+url: "https://metricscholar-machine-learning.fessilfie8.chatgpt.site/"
+date-released: 2026-12-13
