@@ -1,0 +1,14 @@
+{
+  "title": "Machine Learning for Data Science: Theory, Algorithms, and Practical Applications with Python — First-edition companion",
+  "publication_date": "2026-12-13",
+  "version": "1.0.0",
+  "version_doi": "10.5281/zenodo.25155619",
+  "concept_doi": "10.5281/zenodo.25155618",
+  "record_url": "https://zenodo.org/records/25155619",
+  "website": "https://felixlarry7.github.io/machine-learning-for-data-science/",
+  "repository": "https://github.com/FelixLarry7/machine-learning-for-data-science",
+  "filename": "MLDS-Companion-1.0.0.zip",
+  "sha256": "d632292dd7eed2f34a349309bbd862d6433e00c363f979fb0a8aa2eae6f09003",
+  "md5": "f30687cd06703a7b75fdcbfaf9488b49",
+  "bytes": 16118575
+}
